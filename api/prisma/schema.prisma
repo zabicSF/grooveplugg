@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite" // change to "postgresql" later if you want
+  url      = env("DATABASE_URL")
+}
+
+model Event {
+  id            Int      @id @default(autoincrement())
+  title         String
+  description   String?
+  provinceSlug  String   // e.g., "eastern-cape", "gauteng"
+  city          String?
+  venue         String?
+  imageUrl      String
+  ticketLink    String?
+  lat           Float?
+  lng           Float?
+
+  // When is the event happening
+  startTime     DateTime
+  endTime       DateTime
+
+  // When to show/hide the event (ad schedule)
+  displayStart  DateTime
+  displayEnd    DateTime
+
+  // Optional flags
+  featured      Boolean  @default(false)
+  published     Boolean  @default(true)
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}

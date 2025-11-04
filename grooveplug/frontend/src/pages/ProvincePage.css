@@ -1,0 +1,10 @@
+:root{
+  --bg:#0f0f10;          /* app background */
+  --panel:#151517;       /* cards/panels */
+  --panel-2:#1c1c1f;     /* sidebar panel */
+  --text:#f3f4f6;        /* primary text */
+  --muted:#a3a3a3;       /* secondary text */
+  --brand:#3b82f6;       /* your blue */
+  --brand-2:#22d3ee;     /* accent if needed */
+  --chip:#232327;        /* chip background */
+  --chip-on:#2

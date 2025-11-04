@@ -1,0 +1,155 @@
+/* Base */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: #0f0f10;
+  color: #fff;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Top-level layout: sidebar + main */
+.gp-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr; /* sidebar width matches Sidebar.css */
+  gap: 0;
+  min-height: 100vh;
+}
+
+/* Main area has inner grid for content + right rail */
+.gp-main {
+  padding: 20px 20px 40px;
+}
+
+.gp-maingrid {
+  display: grid;
+  grid-template-columns: 1fr 320px; /* right rail width */
+  gap: 20px;
+}
+
+@media (max-width: 1200px) {
+  .gp-maingrid {
+    grid-template-columns: 1fr; /* hide right rail below 1200 because sidebar also hides at 1024 */
+  }
+}
+
+/* Banner */
+.banner {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  border-radius: 18px;
+  background-position: center;
+  background-size: cover;
+  overflow: hidden;
+  outline: 1px solid rgba(255,255,255,0.08);
+  animation: fadeIn 500ms ease;
+}
+
+.banner__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,0.6) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px;
+  gap: 10px;
+}
+
+.banner__title {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.banner__meta {
+  margin: 0;
+  color: #d9d9d9;
+}
+
+.banner__btn {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 10px 14px;
+  background: #1ed760;
+  color: #0b0b0b;
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0.4; }
+  to   { opacity: 1; }
+}
+
+/* Provinces */
+.prov {
+  margin-top: 24px;
+}
+
+.prov__title {
+  margin: 0 0 12px 4px;
+  font-size: 18px;
+  color: #e6e6e6;
+  font-weight: 700;
+}
+
+.prov__grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3 per row on web/desktop */
+}
+
+@media (max-width: 900px) {
+  .prov__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .prov__grid { grid-template-columns: 1fr; }
+}
+
+.prov__card {
+  position: relative;
+  display: block;
+  height: 150px;
+  border-radius: 14px;
+  background-position: center;
+  background-size: cover;
+  overflow: hidden;
+  text-decoration: none;
+  outline: 1px solid rgba(255,255,255,0.08);
+  transform: translateZ(0);
+}
+
+.prov__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.05) 30%, rgba(0,0,0,0.55) 100%);
+  transition: background 0.2s;
+}
+
+.prov__card:hover .prov__shade {
+  background: linear-gradient(180deg, rgba(0,0,0,0.05) 10%, rgba(0,0,0,0.7) 100%);
+}
+
+.prov__label {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+}
+
+/* Right rail */
+.gp-right__title {
+  margin: 6px 0 12px;
+  color: #e6e6e6;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Make sure images never cause sideways scroll */
+img { max-width: 100%; display: block; }

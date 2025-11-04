@@ -1,0 +1,34 @@
+# grooveplug/backend/models.py
+from sqlalchemy import Column, Integer, String, Float, DateTime, ForeignKey, Text, func
+from sqlalchemy.orm import relationship
+from .database import Base
+
+class User(Base):
+    __tablename__ = "users"
+
+    id = Column(Integer, primary_key=True, index=True)
+    email = Column(String, unique=True, index=True, nullable=False)
+    hashed_password = Column(String, nullable=False)
+    full_name = Column(String, nullable=True)  # optional
+    is_promoter = Column(Integer, default=0)  # 0 false, 1 true - simple flag
+
+    events = relationship("Event", back_populates="promoter")
+
+
+class Event(Base):
+    __tablename__ = "events"
+
+    id = Column(Integer, primary_key=True, index=True)
+    title = Column(String, index=True, nullable=False)
+    description = Column(Text, nullable=True)
+    location = Column(String, index=True, nullable=True)
+    date = Column(DateTime, nullable=False)
+    genre = Column(String, index=True, nullable=True)
+    price = Column(Float, default=0.0)
+    dress_code = Column(String, nullable=True)
+    crowd = Column(String, nullable=True)  # e.g., "deep gents", "students", "VIP"
+
+    promoter_id = Column(Integer, ForeignKey("users.id"))
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+    promoter = relationship("User", back_populates="events")
